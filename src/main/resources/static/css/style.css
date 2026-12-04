@@ -1,263 +1,465 @@
+/* ==========================================================================
+   JTEducation - Hoja de estilos (rediseño en blanco y negro)
+   Orden: variables > base > tipografía > header > botones > formularios >
+          tablas > tarjetas > ficha > paginación > mensajes > footer >
+          inicio > login > error > responsive
+   ========================================================================== */
+
+/* ===== Variables: la paleta y las medidas viven en un solo lugar ===== */
+:root {
+    --negro: #000000;
+    --blanco: #ffffff;
+    --gris-claro: #f4f4f4;
+    --gris-borde: #d5d5d5;
+    --gris-texto: #6b6b6b;
+    --rojo: #d0021b;            /* solo para errores y acciones peligrosas */
+
+    --fuente: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --ancho-max: 1200px;
+    --espacio: 1.5rem;
+}
+
 /* ===== Base ===== */
-* { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
 
 body {
-    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
-    background-color: #fff;
-    color: #444;
     margin: 0;
-    padding: 0 0 70px; /* espacio para que el footer fijo no tape el contenido */
-}
-
-h1 { font-family: 'Georgia', serif; font-size: 2.2rem; margin: 0 0 .3rem; color: #1e3a5f; }
-h2 { color: #1e3a5f; margin-top: 2rem; }
-.subtitulo { color: #777; margin-top: 0; }
-.vacio { color: #888; font-style: italic; }
-
-/* ===== Header y navegación ===== */
-header {
-    position: relative; /* referencia para ubicar el bloque de sesión arriba a la derecha */
-    background-color: #1e3a5f;
-    color: #fff;
-    padding: 1.2rem 1rem;
-    text-align: center;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-.logo {
-    text-decoration: none;
-    display: inline-block;
-}
-.logo-img {
-    height: 7.5rem;
-    width: auto;
-    vertical-align: middle;
-}
-
-nav ul { list-style-type: none; padding: 0; margin: 1rem 0 0; text-align: center; }
-nav li { display: inline-block; margin: .2rem 10px; }
-nav a {
-    color: #fff;
-    text-decoration: none;
-    font-weight: bold;
-    padding: 5px 10px;
-    border-radius: 5px;
-    transition: background-color .3s ease;
-}
-nav a:hover {     background-color: #2c5282; }
-
-/* ===== Sesión: usuario conectado y botón para salir ===== */
-.sesion {
+    min-height: 100vh;
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 8px 12px;
-    margin-top: .9rem;
-    font-size: .9rem;
+    flex-direction: column;     /* el footer queda siempre abajo, sin position: fixed */
+    font-family: var(--fuente);
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--negro);
+    background-color: var(--blanco);
 }
-.sesion form { margin: 0; }
-.sesion-usuario { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; }
-.sesion-rol {
-    background-color: rgba(255, 255, 255, 0.15);
-    border-radius: 999px;
-    padding: 2px 10px;
-    font-size: .8rem;
-    font-weight: bold;
-}
-.btn-salir {
-    font: inherit;
-    cursor: pointer;
-    background: transparent;
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    border-radius: 5px;
-    padding: 4px 12px;
-    transition: background-color .3s ease;
-}
-.btn-salir:hover { background-color: #2c5282; }
+
+main { flex: 1; }
+
+a { color: inherit; }
 
 /* Foco visible al navegar con el teclado (accesibilidad) */
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
-    outline: 3px solid #f0b429;
-    outline-offset: 2px;
+    outline: 3px solid var(--negro);
+    outline-offset: 3px;
 }
+
+/* ===== Tipografía: títulos en mayúsculas, gruesos y apretados ===== */
+h1, h2, h3 {
+    margin: 0;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+h1 { font-size: clamp(2rem, 6vw, 3.5rem); margin-bottom: .5rem; }
+h2 { font-size: clamp(1.4rem, 3.5vw, 2rem); margin: 3rem 0 1rem; }
+h3 { font-size: 1.1rem; }
+
+.subtitulo { margin: 0 0 1.5rem; color: var(--gris-texto); }
+.vacio { margin: 1.5rem 0; padding: 1rem; border: 1px dashed var(--gris-borde); color: var(--gris-texto); }
+.ayuda { color: var(--gris-texto); }
+
+/* Etiqueta chica sobre el título (por ejemplo, "Mi ficha" para el alumno) */
+.eyebrow {
+    margin: 0 0 .75rem;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+/* ===== Header: barra de aviso + logo escrito + menú + sesión ===== */
+.barra-aviso {
+    padding: .5rem 1rem;
+    background-color: var(--negro);
+    color: var(--blanco);
+    font-size: .75rem;
+    letter-spacing: .08em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+header { background-color: var(--blanco); border-bottom: 1px solid var(--gris-borde); }
+
+.header-fila {
+    max-width: var(--ancho-max);
+    margin: 0 auto;
+    padding: 1rem var(--espacio);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem 2rem;
+}
+
+/* El logo es solo texto: no usa ninguna imagen */
+.logo {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+header nav { flex: 1 1 auto; }
+header nav ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; }
+header nav a {
+    display: inline-block;
+    padding: .5rem 0;
+    border-bottom: 2px solid transparent;
+    font-weight: 700;
+    text-decoration: none;
+    transition: border-color .2s;
+}
+header nav a:hover { border-bottom-color: var(--negro); }
+
+/* Sesión: usuario conectado, su rol y el botón para salir */
+.sesion { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; font-size: .85rem; }
+.sesion form { margin: 0; }
+.sesion-usuario { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.sesion-rol {
+    padding: 1px 8px;
+    border: 1px solid var(--negro);
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+.btn-salir {
+    padding: .5rem 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+.btn-salir:hover { text-decoration-thickness: 2px; }
 
 /* ===== Contenedor ===== */
 .container {
-    max-width: 960px;
-    margin: 2rem auto;
-    padding: 30px;
-    background-color: #fff;
-    border-radius: 15px;
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    width: 100%;                /* sin esto, dentro de un flex en columna el contenedor se encogería */
+    max-width: var(--ancho-max);
+    margin: 0 auto;
+    padding: 2.5rem var(--espacio) 4rem;
 }
 
-/* ===== Home: tarjetas de alumnos ===== */
-.alumnos-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 25px;
-    margin-top: 1.5rem;
+/* Título del listado con su botón principal al costado (en celulares, el botón baja) */
+.encabezado-listado { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+
+/* ===== Botones ===== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    padding: .8rem 1.5rem;
+    border: 2px solid var(--negro);
+    border-radius: 0;
+    background-color: var(--negro);
+    color: var(--blanco);
+    font: inherit;
+    font-size: .85rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color .2s, color .2s;
 }
+.btn::after { content: "\2192"; transition: transform .2s; }
+.btn:hover { background-color: var(--blanco); color: var(--negro); }
+.btn:hover::after { transform: translateX(4px); }
+
+.btn-peligro { border-color: var(--rojo); background-color: var(--rojo); }
+.btn-peligro:hover { background-color: var(--blanco); color: var(--rojo); }
+
+.btn-bloque { display: flex; width: 100%; }
+
+/* Acciones: botones y enlaces en fila (en una tabla, la celda se mantiene como celda) */
+.acciones { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1.5rem; }
+.acciones form { margin: 0; }
+.acciones > a:not(.btn) { font-weight: 700; text-underline-offset: 3px; }
+
+td.acciones { display: table-cell; margin-top: 0; }
+td.acciones .btn, td.acciones form { display: inline-block; margin: 0 .5rem .25rem 0; vertical-align: middle; }
+td.acciones .btn { display: inline-flex; }
+
+/* ===== Formularios ===== */
+.formulario { max-width: 520px; margin-top: 2rem; }
+.formulario .campo { margin-bottom: 1.5rem; }
+
+.formulario label,
+.formulario .etiqueta,
+.formulario legend {
+    display: block;
+    margin-bottom: .4rem;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+/* Todos los campos de texto (también email, password, date, number), menos los checkboxes */
+.formulario input:not([type="checkbox"]):not([type="radio"]),
+.formulario select {
+    width: 100%;
+    min-height: 3rem;
+    padding: .7rem .9rem;
+    border: 1px solid var(--negro);
+    border-radius: 0;
+    background-color: var(--blanco);
+    color: inherit;
+    font: inherit;
+}
+
+.formulario small { color: var(--gris-texto); font-size: .85rem; }
+
+.error-campo { margin: .4rem 0 0; color: var(--rojo); font-size: .85rem; }
+.error-campo:empty { display: none; }
+.error-campo:not(:empty)::before { content: "\2715\00a0"; font-weight: 700; }
+
+/* Datos que se muestran en el formulario pero no se pueden editar (ej.: ciclo lectivo) */
+.dato-fijo { margin: 0; padding: .8rem .9rem; border: 1px solid var(--gris-borde); background-color: var(--gris-claro); }
+
+/* Checkboxes del plan de materias: grilla que se acomoda sola al ancho (responsive) */
+.formulario fieldset { min-width: 0; margin: 0; padding: 1rem; border: 1px solid var(--negro); border-radius: 0; }
+.opciones-check { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .5rem 1rem; }
+.opciones-check div { display: flex; align-items: center; gap: .5rem; }
+.formulario .opciones-check label {
+    display: inline;
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+}
+input[type="checkbox"], input[type="radio"] { width: 1.1rem; height: 1.1rem; accent-color: var(--negro); }
+
+/* ===== Tablas ===== */
+/* tabla-wrapper: en pantallas chicas la tabla se desliza horizontalmente en vez de romper el diseño */
+.tabla-wrapper { margin-top: 1.5rem; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .9rem 1rem; border-bottom: 1px solid var(--gris-borde); text-align: left; white-space: nowrap; }
+th {
+    border-bottom: 2px solid var(--negro);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+tbody tr:hover { background-color: var(--gris-claro); }
+table .btn { padding: .45rem .9rem; font-size: .7rem; }
+table .btn::after { content: none; }    /* en las tablas los botones van sin flecha */
+
+/* ===== Tarjetas de alumnos (inicio) ===== */
+.alumnos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
 
 .alumno-card {
     display: block;
-    background-color: #fff;
-    border-radius: 10px;
-    padding: 20px;
-    text-align: center;
+    padding: 1.25rem;
+    border: 1px solid var(--negro);
+    background-color: var(--blanco);
+    color: var(--negro);
     text-decoration: none;
-    color: inherit;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    transition: transform .3s ease, box-shadow .3s ease;
+    transition: background-color .2s, color .2s;
 }
-.alumno-card:hover { transform: translateY(-5px); box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); }
-.alumno-card h3 { margin: 12px 0 4px; font-size: 1.2rem; color: #1e3a5f; }
-.alumno-card p { margin: 0; color: #666; }
-.alumno-card small { color: #999; }
+.alumno-card:hover { background-color: var(--negro); color: var(--blanco); }
+.alumno-card h3 { margin: 1rem 0 .25rem; }
+.alumno-card p { margin: 0; font-weight: 700; }
+.alumno-card small { color: var(--gris-texto); }
+.alumno-card:hover small { color: #bdbdbd; }
 
 .avatar {
-    width: 64px; height: 64px;
-    margin: 0 auto;
-    border-radius: 50%;
-    background-color: #1e3a5f;
-    color: #fff;
-    font-size: 1.4rem;
-    font-weight: bold;
-    display: flex; align-items: center; justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--negro);
+    font-size: 1.2rem;
+    font-weight: 800;
 }
+.alumno-card:hover .avatar { border-color: var(--blanco); }
 
-.ver-mas { text-align: right; margin-top: 1.5rem; }
-.ver-mas a, .volver { color: #2e7d32; font-weight: bold; text-decoration: none; }
-.ver-mas a:hover, .volver:hover { text-decoration: underline; }
-.volver { display: inline-block; margin-bottom: 1rem; }
-
-/* ===== Tablas ===== */
-.tabla-wrapper { overflow-x: auto; margin-top: 1.5rem; }
-table { width: 100%; border-collapse: collapse; }
-th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #eee; white-space: nowrap; }
-th { background-color: #1e3a5f; color: #fff; }
-tbody tr:hover {     background-color: #f5f8fc; }
-
-.btn {
-    display: inline-block;
-    padding: 5px 14px;
-    background-color: #1e3a5f;
-    color: #fff;
-    border-radius: 5px;
+/* Enlaces de navegación dentro de la página */
+.ver-mas { margin-top: 2rem; }
+.ver-mas a, .volver {
+    border-bottom: 2px solid transparent;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .08em;
     text-decoration: none;
-    transition: background-color .3s;
+    text-transform: uppercase;
 }
-.btn:hover {     background-color: #2c5282; }
+.ver-mas a { border-bottom-color: var(--negro); }
+.volver { display: inline-block; margin-bottom: 1.5rem; }
+.volver:hover { border-bottom-color: var(--negro); }
 
 /* ===== Ficha de detalle ===== */
 .ficha {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 15px;
+    gap: 0 1.5rem;
     margin-top: 1.5rem;
+    border-top: 2px solid var(--negro);
 }
-.ficha div {     background-color: #f9fafb; border-radius: 8px; padding: 12px 15px; }
-.ficha strong { display: block; font-size: .8rem; color: #888; text-transform: uppercase; margin-bottom: 3px; }
+.ficha div { padding: 1rem 0; border-bottom: 1px solid var(--gris-borde); }
+.ficha strong {
+    display: block;
+    margin-bottom: .25rem;
+    color: var(--gris-texto);
+    font-size: .7rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+/* Plan de materias en el detalle del curso */
+.lista-materias { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.lista-materias li { padding: .35rem .9rem; border: 1px solid var(--negro); font-size: .9rem; font-weight: 700; }
 
 /* ===== Paginación ===== */
-.pagination-container { text-align: center; margin: 2rem 0 1rem; }
-.pagination-container ul { list-style: none; padding: 0; display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
-.pagination-container li { display: inline; }
+.pagination-container { margin: 2rem 0 1rem; }
+.pagination-container ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin: 0; padding: 0; list-style: none; }
 .pagination-container a {
-    text-decoration: none;
-    padding: 8px 15px;
-    border: 1px solid #ccc;
-    color: #1e3a5f;
-    border-radius: 5px;
-    transition: background-color .3s, border-color .3s;
-}
-.pagination-container a:hover { background-color: #f0f0f0; border-color: #aaa; }
-.pagination-container li.active a { background-color: #1e3a5f; color: #fff; border-color: #1e3a5f; }
-.pagination-container li.disabled a { color: #aaa; pointer-events: none;     background-color: #fff; }
-
-/* ===== Footer fijo (desafío del apunte) ===== */
-footer {
-    position: fixed;
-    bottom: 0; left: 0;
-    width: 100%;
-    background-color: #1e3a5f;
-    color: #fff;
+    display: inline-block;
+    min-width: 2.5rem;
+    padding: .55rem .9rem;
+    border: 1px solid var(--negro);
+    font-weight: 700;
     text-align: center;
-    padding: 1rem 0;
-    box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1);
+    text-decoration: none;
+    transition: background-color .2s, color .2s;
 }
+.pagination-container a:hover { background-color: var(--negro); color: var(--blanco); }
+.pagination-container li.active a { background-color: var(--negro); color: var(--blanco); }
+.pagination-container li.disabled a { border-color: var(--gris-borde); color: var(--gris-texto); pointer-events: none; }
+
+/* ===== Mensajes (éxito, error, info) ===== */
+.mensaje {
+    margin: 1.5rem 0;
+    padding: .9rem 1.1rem;
+    border: 1px solid var(--negro);
+    border-left-width: 6px;
+    background-color: var(--gris-claro);
+}
+.mensaje.exito::before { content: "\2713\00a0"; font-weight: 800; }
+.mensaje.error { border-color: var(--rojo); background-color: var(--blanco); color: var(--rojo); }
+.mensaje.error::before { content: "\2715\00a0"; font-weight: 800; }
+.mensaje.info { border-color: var(--gris-texto); }
+.mensaje.info::before { content: "\2139\00a0"; font-weight: 800; }
+
+/* ===== Footer ===== */
+footer { background-color: var(--negro); color: var(--blanco); }
+footer a:focus-visible { outline-color: var(--blanco); }
+
+.footer-contenido {
+    max-width: var(--ancho-max);
+    margin: 0 auto;
+    padding: 3rem var(--espacio) 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+}
+.footer-titulo { margin: 0 0 1rem; font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.footer-contenido p { margin: 0; max-width: 36ch; color: #bdbdbd; }
+.footer-contenido p.footer-titulo { margin-bottom: 1rem; color: var(--blanco); }
+.footer-contenido ul { margin: 0; padding: 0; list-style: none; }
+.footer-contenido li { margin-bottom: .5rem; }
+.footer-contenido a, .footer-base a { text-decoration: none; }
+.footer-contenido a:hover, .footer-base a:hover { text-decoration: underline; }
+
+.footer-base { border-top: 1px solid #333333; }
+.footer-base-fila {
+    max-width: var(--ancho-max);
+    margin: 0 auto;
+    padding: 1.25rem var(--espacio);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .75rem;
+    font-size: .85rem;
+}
+
+/* ===== Inicio: presentación y accesos rápidos ===== */
+.hero { margin-bottom: 2.5rem; padding-bottom: 2.5rem; border-bottom: 2px solid var(--negro); }
+.hero h1 { font-size: clamp(2.5rem, 9vw, 6rem); }
+.hero .subtitulo { margin: 1rem 0 0; font-size: 1.1rem; }
+
+.accesos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.acceso {
+    min-height: 11rem;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 2px solid var(--negro);
+    background-color: var(--negro);
+    color: var(--blanco);
+    text-decoration: none;
+    transition: background-color .2s, color .2s;
+}
+.acceso::after { content: "\2192"; align-self: flex-end; font-size: 1.6rem; transition: transform .2s; }
+.acceso-titulo { display: block; font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; text-transform: uppercase; }
+.acceso-texto { margin: .5rem 0 0; color: #cfcfcf; font-size: .9rem; }
+.acceso:hover { background-color: var(--blanco); color: var(--negro); }
+.acceso:hover::after { transform: translateX(6px); }
+.acceso:hover .acceso-texto { color: var(--gris-texto); }
+
+/* ===== Login: texto a la izquierda y formulario a la derecha ===== */
+.login-grid { display: grid; grid-template-columns: 1fr; gap: 3rem; align-items: start; }
+.login-form { order: -1; }      /* en celulares, el formulario va primero */
+.login-form h2 { margin-top: 0; }
+.login-form .formulario { max-width: none; }
+.login-info h1 { font-size: clamp(2.2rem, 7vw, 4.5rem); }
+
+.checklist { margin: 2rem 0 0; padding: 0; list-style: none; }
+.checklist li { padding: .6rem 0; border-bottom: 1px solid var(--gris-borde); }
+.checklist li::before { content: "\2713"; margin-right: .75rem; font-weight: 800; }
+
+/* ===== Páginas de error ===== */
+.error-box { padding: 2rem 0 3rem; }
+.error-codigo {
+    margin: 0;
+    font-size: clamp(6rem, 24vw, 15rem);
+    font-weight: 800;
+    line-height: .85;
+    letter-spacing: -0.06em;
+}
+.error-box h1 { margin-top: 1.5rem; }
+.error-box .btn { margin-top: .5rem; }
 
 /* ===== Responsive ===== */
-/* Pantallas anchas: el bloque de sesión va arriba a la derecha del header */
+/* Pantallas anchas: el login se divide en dos columnas */
 @media (min-width: 769px) {
-    .sesion { position: absolute; top: 1rem; right: 1.5rem; margin-top: 0; justify-content: flex-end; }
+    .login-grid { grid-template-columns: 1.1fr 1fr; gap: 5rem; }
+    .login-form { order: 0; }
+}
+
+/* Tablets y celulares: logo y sesión arriba, el menú abajo con desplazamiento horizontal */
+@media (max-width: 768px) {
+    .header-fila { padding: .75rem 1rem; }
+    .logo { order: 1; }
+    .sesion { order: 2; margin-left: auto; }
+    header nav { order: 3; flex-basis: 100%; }
+    header nav ul { flex-wrap: nowrap; gap: 1.25rem; overflow-x: auto; }
+    header nav a { white-space: nowrap; }
 }
 
 /* Celulares */
 @media (max-width: 600px) {
-    body { padding-bottom: 56px; }
-    header { padding: .8rem .75rem; }
-    .logo-img { height: 4.5rem; }
-    nav ul { margin-top: .6rem; }
-    nav li { margin: .2rem 4px; }
-    nav a { display: inline-block; padding: 8px 10px; } /* área táctil más grande */
-    .container { margin: 1rem; padding: 18px; border-radius: 12px; }
-    h1 { font-size: 1.7rem; }
-    h2 { font-size: 1.3rem; }
-    th, td { padding: 8px 10px; }
-    .pagination-container a { padding: 6px 11px; }
-    footer { padding: .75rem 0; font-size: .9rem; }
+    .barra-aviso { display: none; }
+    .container { padding: 1.5rem 1rem 3rem; }
+    .formulario { max-width: none; }
+    .encabezado-listado .btn { width: 100%; }
+    th, td { padding: .7rem .75rem; }
+    .btn { padding: .75rem 1.1rem; }
+    .footer-contenido { padding: 2rem 1rem 1.5rem; }
+    .footer-base-fila { padding: 1rem; }
 }
-
-/* Mensajes, formularios y botones de acción */
-.mensaje { padding: 10px 14px; border-radius: 8px; margin: 1rem 0; }
-.mensaje.exito { background-color: #e8f5e9; color: #2e7d32; }
-.mensaje.error { background-color: #fdecea; color: #c62828; }
-.mensaje.info { background-color: #e8f0fe; color: #1a4f8b; }
-
-.formulario { max-width: 420px; margin-top: 1.5rem; }
-.formulario label { display: block; font-weight: bold; margin-bottom: 4px; }
-/* Todos los campos de texto (también los que no declaran type, y email/password/date), menos los checkboxes */
-.formulario input:not([type="checkbox"]):not([type="radio"]),
-.formulario select {
-    width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;
-}
-.error-campo { color: #c62828; font-size: .9rem; margin: 4px 0 0; }
-
-.acciones { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-
-/* Título del listado con su botón principal al costado (en celulares, el botón baja) */
-.encabezado-listado { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
-
-/* Etiqueta chica sobre el título (por ejemplo, "Mi ficha" para el alumno) */
-.eyebrow { margin: 0 0 .3rem; font-size: .8rem; font-weight: bold; letter-spacing: .08em; text-transform: uppercase; color: #2c5282; }
-
-/* ===== Login ===== */
-.container.login { max-width: 460px; }
-.login .formulario { max-width: none; }
-.btn-bloque { display: block; width: 100%; padding: 10px 14px; font-weight: bold; }
-.acciones form { margin: 0; }
-button.btn { border: 0; cursor: pointer; font: inherit; }
-.btn-peligro { background-color: #c62828; }
-.btn-peligro:hover { background-color: #8e0000; }
-
-/* Separación entre los campos de un formulario con varios datos */
-.formulario .campo { margin-bottom: 1rem; }
-
-/* Datos que se muestran en el formulario pero no se pueden editar (ej.: ciclo lectivo) */
-.formulario .etiqueta { display: block; font-weight: bold; margin-bottom: 4px; }
-.dato-fijo { margin: 0; padding: 10px; background-color: #f0f4f8; border-radius: 6px; }
-.ayuda { color: #777; }
-
-/* Checkboxes del plan de materias: grilla que se acomoda sola al ancho (responsive) */
-.formulario fieldset { border: 1px solid #ccc; border-radius: 6px; padding: 10px 14px; }
-.formulario legend { font-weight: bold; padding: 0 4px; }
-.opciones-check { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px 12px; }
-.opciones-check div { display: flex; align-items: center; gap: 6px; }
-.formulario .opciones-check label { display: inline; font-weight: normal; margin: 0; }
-
-/* Plan de materias en el detalle del curso */
-.lista-materias { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
-.lista-materias li { background-color: #f0f4f8; color: #1e3a5f; border-radius: 999px; padding: 4px 12px; }
