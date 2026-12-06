@@ -10,7 +10,10 @@
     <header th:replace="fragments/header :: header-nav"></header>
 
     <main class="container">
-        <h1>Cursos</h1>
+        <div class="encabezado-listado">
+            <h1>Cursos</h1>
+            <a class="btn" th:href="@{/cursos/nuevo}">Nuevo curso</a>
+        </div>
         <p class="subtitulo">
             <span th:text="${#lists.size(cursos)}">0</span>
             <span th:text="${#lists.size(cursos) == 1} ? 'curso registrado' : 'cursos registrados'">cursos registrados</span>
@@ -21,31 +24,25 @@
         <p th:if="${mensajeError}" class="mensaje error" th:text="${mensajeError}"></p>
         <p th:if="${mensajeInfo}" class="mensaje info" th:text="${mensajeInfo}"></p>
 
-        <a class="btn" th:href="@{/cursos/nuevo}">Nuevo curso</a>
-
         <p th:if="${#lists.isEmpty(cursos)}" class="vacio">Todavía no hay cursos cargados.</p>
 
-        <div class="tabla-wrapper" th:if="${!#lists.isEmpty(cursos)}">
-            <table>
-                <thead>
-                    <tr><th>Curso</th><th>Ciclo lectivo</th><th>Acciones</th></tr>
-                </thead>
-                <tbody>
-                    <tr th:each="curso : ${cursos}">
-                        <td th:text="${curso.anio + '° ' + curso.division}">4° A</td>
-                        <td th:text="${curso.cicloLectivo}">2026</td>
-                        <td class="acciones">
-                            <a class="btn" th:href="@{/cursos/{id}(id=${curso.idCurso})}">Ver</a>
-                            <a class="btn" th:href="@{/cursos/{id}/editar(id=${curso.idCurso})}">Editar</a>
-                            <!-- Borrar es un formulario POST, no un link: un GET nunca debe modificar datos -->
-                            <form th:action="@{/cursos/{id}/eliminar(id=${curso.idCurso})}" method="post"
-                                  onsubmit="return confirm('¿Eliminar el curso?');">
-                                <button type="submit" class="btn btn-peligro">Eliminar</button>
-                            </form>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+        <!-- Una tarjeta por curso: su nombre, el ciclo lectivo y sus tres acciones -->
+        <div class="tarjetas-grid" th:if="${!#lists.isEmpty(cursos)}">
+            <article class="tarjeta" th:each="curso : ${cursos}">
+                <div>
+                    <h3 th:text="${curso.anio + '° ' + curso.division}">4° A</h3>
+                    <p class="tarjeta-detalle" th:text="${'Ciclo lectivo ' + curso.cicloLectivo}">Ciclo lectivo 2026</p>
+                </div>
+                <div class="acciones">
+                    <a class="btn btn-chico" th:href="@{/cursos/{id}(id=${curso.idCurso})}">Ver</a>
+                    <a class="btn btn-chico" th:href="@{/cursos/{id}/editar(id=${curso.idCurso})}">Editar</a>
+                    <!-- Borrar es un formulario POST, no un link: un GET nunca debe modificar datos -->
+                    <form th:action="@{/cursos/{id}/eliminar(id=${curso.idCurso})}" method="post"
+                          onsubmit="return confirm('¿Eliminar el curso?');">
+                        <button type="submit" class="btn btn-chico btn-peligro">Eliminar</button>
+                    </form>
+                </div>
+            </article>
         </div>
     </main>
 

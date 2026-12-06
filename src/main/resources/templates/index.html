@@ -10,8 +10,12 @@
     <header th:replace="fragments/header :: header-nav"></header>
 
     <main class="container">
-        <h1>¡Bienvenido a JTEducation!</h1>
-        <p class="subtitulo">Sistema de gestión académica para escuelas secundarias</p>
+        <!-- Esta página es solo del administrador: el alumno es redirigido a su ficha (ver IndexController) -->
+        <section class="hero">
+            <p class="eyebrow">Panel de gestión</p>
+            <h1>Bienvenido a JTEducation</h1>
+            <p class="subtitulo">Sistema de gestión académica para escuelas secundarias</p>
+        </section>
 
         <h2>Últimos alumnos inscriptos</h2>
 
@@ -27,7 +31,7 @@
         </div>
 
         <div class="ver-mas">
-            <a th:href="@{/alumnos}">Ver todos los alumnos...</a>
+            <a th:href="@{/alumnos}">Ver todos los alumnos</a>
         </div>
     </main>
 

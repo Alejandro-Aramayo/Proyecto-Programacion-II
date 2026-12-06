@@ -79,7 +79,7 @@ Todas las rutas son **solo del administrador**, salvo las tres primeras (abierta
 | Login | `GET /login` | `login.html` | Formulario de email y contraseña. Muestra un aviso si los datos son incorrectos, si se cerró la sesión o si venció. |
 | Iniciar sesión | `POST /login` | redirige a `/` | Lo procesa Spring Security: compara la contraseña con el hash (BCrypt) y crea la sesión. |
 | Cerrar sesión | `POST /logout` | redirige a `/login?logout` | Invalida la sesión y borra la cookie `JSESSIONID`. |
-| Inicio | `GET /` | `index.html` | Administrador: muestra los 6 últimos alumnos inscriptos. Alumno: lo redirige a su ficha. |
+| Inicio | `GET /` | `index.html` | Administrador: muestra los 8 últimos alumnos inscriptos. Alumno: lo redirige a su ficha. |
 | Listado de alumnos | `GET /alumnos` | `alumnos/list.html` | Lista paginada (10 por página), ordenada por apellido y nombre. |
 | Ficha del alumno | `GET /alumnos/{id}` | `alumnos/detail.html` | Datos personales, domicilio, email y la tabla con las materias del curso y sus notas. El alumno la ve sin los botones de gestión, y solo la suya (si pide otra, recibe un 403). |
 | Nuevo alumno | `GET /alumnos/nuevo` | `alumnos/form.html` | Formulario vacío. |

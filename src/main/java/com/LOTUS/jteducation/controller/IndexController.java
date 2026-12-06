@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 @RequiredArgsConstructor
 public class IndexController {
 
+    private static final int CANTIDAD_ULTIMOS_ALUMNOS = 8;
     private final AlumnoService alumnoService;
 
     // @AuthenticationPrincipal: Spring Security entrega el usuario que inició sesión (lo guarda en la sesión)
@@ -28,7 +29,7 @@ public class IndexController {
             return "redirect:/alumnos/" + usuario.getIdAlumno();
         }
         // Primera página (0) con los 6 últimos alumnos inscriptos; getContent() extrae la lista del Page
-        List<Alumno> ultimosAlumnos = alumnoService.obtenerAlumnos(0, 6).getContent();
+        List<Alumno> ultimosAlumnos = alumnoService.obtenerAlumnos(0, CANTIDAD_ULTIMOS_ALUMNOS).getContent();
         model.addAttribute("alumnos", ultimosAlumnos);
         return "index";
     }

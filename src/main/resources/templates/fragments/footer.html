@@ -1,5 +1,33 @@
-<footer th:fragment="footer-main">
-    <!-- anioActual lo aporta GlobalControllerAdvice: no hay que actualizar el año a mano.
-         Las páginas que no pasan por un controlador nuestro (login fallido, error 403) usan el año del sistema. -->
-    &copy; <span th:text="${anioActual} ?: ${#temporals.year(#temporals.createNow())}">2026</span> JTEducation
+<footer th:fragment="footer-main" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <div class="footer-contenido">
+        <div>
+            <p class="footer-titulo">JTEducation</p>
+            <p>Alumnos, cursos, materias y notas de la escuela en un solo lugar.</p>
+        </div>
+
+        <!-- Los enlaces dependen del rol, igual que el menú del header -->
+        <div sec:authorize="hasRole('ADMIN')">
+            <p class="footer-titulo">Gestión</p>
+            <ul>
+                <li><a th:href="@{/alumnos}">Alumnos</a></li>
+                <li><a th:href="@{/materias}">Materias</a></li>
+                <li><a th:href="@{/cursos}">Cursos</a></li>
+            </ul>
+        </div>
+        <div sec:authorize="hasRole('ALUMNO')">
+            <p class="footer-titulo">Mi cuenta</p>
+            <ul>
+                <li><a th:href="@{/}">Mi ficha</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-base">
+        <div class="footer-base-fila">
+            <!-- anioActual lo aporta GlobalControllerAdvice: no hay que actualizar el año a mano.
+                 Las páginas que no pasan por un controlador nuestro (login fallido, error 403) usan el año del sistema. -->
+            <span>&copy; <span th:text="${anioActual} ?: ${#temporals.year(#temporals.createNow())}">2026</span> JTEducation</span>
+            <a href="#">Volver arriba &uarr;</a>
+        </div>
+    </div>
 </footer>
