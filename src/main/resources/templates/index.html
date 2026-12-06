@@ -17,28 +17,6 @@
             <p class="subtitulo">Sistema de gestión académica para escuelas secundarias</p>
         </section>
 
-        <!-- Accesos rápidos a las tres secciones de gestión -->
-        <div class="accesos">
-            <a class="acceso" th:href="@{/alumnos}">
-                <div>
-                    <span class="acceso-titulo">Alumnos</span>
-                    <p class="acceso-texto">Altas, fichas, notas y bajas.</p>
-                </div>
-            </a>
-            <a class="acceso" th:href="@{/cursos}">
-                <div>
-                    <span class="acceso-titulo">Cursos</span>
-                    <p class="acceso-texto">Años, divisiones y plan de materias.</p>
-                </div>
-            </a>
-            <a class="acceso" th:href="@{/materias}">
-                <div>
-                    <span class="acceso-titulo">Materias</span>
-                    <p class="acceso-texto">El listado de materias de la escuela.</p>
-                </div>
-            </a>
-        </div>
-
         <h2>Últimos alumnos inscriptos</h2>
 
         <p th:if="${#lists.isEmpty(alumnos)}" class="vacio">Todavía no hay alumnos cargados.</p>

@@ -295,11 +295,12 @@ table .btn::after { content: none; }    /* en las tablas los botones van sin fle
 }
 .alumno-card:hover .avatar { border-color: var(--blanco); }
 
-/* ===== Tarjetas de materias (listado) ===== */
-/* auto-fill (y no auto-fit): con pocas materias las tarjetas no se estiran a todo el ancho */
-.materias-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+/* ===== Tarjetas de los listados de materias y de cursos ===== */
+/* auto-fill (y no auto-fit): con pocas tarjetas no se estiran a todo el ancho.
+   min(320px, 100%): en pantallas muy angostas la tarjeta se achica en vez de desbordar */
+.tarjetas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 1rem; margin-top: 1.5rem; }
 
-.materia-card {
+.tarjeta {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -309,8 +310,9 @@ table .btn::after { content: none; }    /* en las tablas los botones van sin fle
     background-color: var(--blanco);
     transition: box-shadow .2s, transform .2s;
 }
-.materia-card:hover { box-shadow: 6px 6px 0 var(--negro); transform: translate(-3px, -3px); }
-.materia-card .acciones { margin-top: 0; }
+.tarjeta:hover { box-shadow: 6px 6px 0 var(--negro); transform: translate(-3px, -3px); }
+.tarjeta .acciones { margin-top: 0; gap: .5rem; }
+.tarjeta-detalle { margin: .35rem 0 0; color: var(--gris-texto); font-size: .9rem; }
 
 /* Enlaces de navegación dentro de la página */
 .ver-mas { margin-top: 2rem; }
@@ -412,30 +414,10 @@ footer a:focus-visible { outline-color: var(--blanco); }
     font-size: .85rem;
 }
 
-/* ===== Inicio: presentación y accesos rápidos ===== */
+/* ===== Inicio: presentación ===== */
 .hero { margin-bottom: 2.5rem; padding-bottom: 2.5rem; border-bottom: 2px solid var(--negro); }
 .hero h1 { font-size: clamp(2.5rem, 9vw, 6rem); }
 .hero .subtitulo { margin: 1rem 0 0; font-size: 1.1rem; }
-
-.accesos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
-.acceso {
-    min-height: 11rem;
-    padding: 1.25rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    border: 2px solid var(--negro);
-    background-color: var(--negro);
-    color: var(--blanco);
-    text-decoration: none;
-    transition: background-color .2s, color .2s;
-}
-.acceso::after { content: "\2192"; align-self: flex-end; font-size: 1.6rem; transition: transform .2s; }
-.acceso-titulo { display: block; font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; text-transform: uppercase; }
-.acceso-texto { margin: .5rem 0 0; color: #cfcfcf; font-size: .9rem; }
-.acceso:hover { background-color: var(--blanco); color: var(--negro); }
-.acceso:hover::after { transform: translateX(6px); }
-.acceso:hover .acceso-texto { color: var(--gris-texto); }
 
 /* ===== Login: texto a la izquierda y formulario a la derecha ===== */
 .login-grid { display: grid; grid-template-columns: 1fr; gap: 3rem; align-items: start; }
