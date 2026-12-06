@@ -24,8 +24,8 @@
         <p th:if="${#lists.isEmpty(materias)}" class="vacio">Todavía no hay materias cargadas.</p>
 
         <!-- Una tarjeta por materia: el nombre y, debajo, sus dos acciones -->
-        <div class="materias-grid" th:if="${!#lists.isEmpty(materias)}">
-            <article class="materia-card" th:each="materia : ${materias}">
+        <div class="tarjetas-grid" th:if="${!#lists.isEmpty(materias)}">
+            <article class="tarjeta" th:each="materia : ${materias}">
                 <h3 th:text="${materia.nombre}">Matemática</h3>
                 <div class="acciones">
                     <a class="btn btn-chico" th:href="@{/materias/{id}/editar(id=${materia.idMateria})}">Editar</a>
