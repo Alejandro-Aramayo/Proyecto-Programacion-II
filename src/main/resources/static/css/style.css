@@ -346,6 +346,51 @@ table .btn::after { content: none; }    /* en las tablas los botones van sin fle
     text-transform: uppercase;
 }
 
+/* ===== Ficha del alumno: datos a la izquierda y notas a la derecha ===== */
+/* minmax(0, 1fr): sin el 0, la columna no puede ser más angosta que la tabla y toda la página se ensancha */
+.ficha-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: start; margin-top: 1rem; }
+
+.ficha-lateral { padding: 1.5rem; border: 1px solid var(--negro); }
+.avatar-grande { width: 6.5rem; height: 6.5rem; margin: 0 auto 1rem; font-size: 2.2rem; }
+.ficha-nombre { margin: 0; font-size: 1.5rem; text-align: center; }
+
+.ficha-seccion {
+    margin: 1.5rem 0 .5rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--negro);
+    font-size: .8rem;
+    letter-spacing: .1em;
+}
+.ficha-datos { margin: 0; }
+.ficha-datos div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .15rem 1rem;
+    padding: .55rem 0;
+    border-bottom: 1px solid var(--gris-borde);
+}
+.ficha-datos dt { color: var(--gris-texto); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
+.ficha-datos dd { margin: 0; font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+
+/* En el panel lateral, los botones de gestión van uno debajo del otro y ocupan todo el ancho */
+.ficha-lateral .acciones { flex-direction: column; align-items: stretch; margin-top: 1.5rem; }
+.ficha-lateral .acciones .btn, .ficha-lateral .acciones form { width: 100%; }
+.ficha-lateral .acciones .btn { justify-content: space-between; }
+
+.ficha-notas-titulo { margin: 0 0 1rem; font-size: 1.5rem; }
+.ficha-notas .tabla-wrapper { margin-top: 0; }
+
+/* Tabla de notas: encabezado negro de dos niveles y cuadrícula completa, como una planilla */
+.tabla-notas { border: 1px solid var(--negro); }
+.tabla-notas th, .tabla-notas td { border: 1px solid var(--gris-borde); }
+.tabla-notas thead th { border-color: var(--blanco); background-color: var(--negro); color: var(--blanco); }
+.tabla-notas .grupo { text-align: center; }
+.tabla-notas .col-materia { min-width: 12rem; white-space: normal; font-weight: 700; }
+.tabla-notas .col-nota { text-align: right; font-variant-numeric: tabular-nums; }
+.tabla-notas thead .col-nota { text-align: center; }
+.tabla-notas .nota-final { font-weight: 800; }
+
 /* Plan de materias en el detalle del curso */
 .lista-materias { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
 .lista-materias li { padding: .35rem .9rem; border: 1px solid var(--negro); font-size: .9rem; font-weight: 700; }
@@ -449,6 +494,11 @@ footer a:focus-visible { outline-color: var(--blanco); }
     .login-form { order: 0; }
 }
 
+/* Ficha del alumno: el panel de datos queda fijo a la izquierda y las notas ocupan el resto */
+@media (min-width: 1100px) {
+    .ficha-layout { grid-template-columns: 320px minmax(0, 1fr); gap: 3rem; }
+}
+
 /* Tablets: los alumnos pasan a 2 columnas */
 @media (max-width: 991px) {
     .alumnos-grid { grid-template-columns: repeat(2, 1fr); }
@@ -471,6 +521,10 @@ footer a:focus-visible { outline-color: var(--blanco); }
     .formulario { max-width: none; }
     .encabezado-listado .btn { width: 100%; }
     th, td { padding: .7rem .75rem; }
+    /* La tabla de notas se compacta para que las tres notas entren sin desplazar (el alumno no ve la columna de acciones) */
+    .tabla-notas th, .tabla-notas td { padding: .6rem .45rem; }
+    .tabla-notas .col-materia { min-width: 7.5rem; }
+    .ficha-lateral { padding: 1.1rem; }
     .btn { padding: .75rem 1.1rem; }
     .btn.btn-chico { padding: .5rem .9rem; }
     .alumnos-grid { grid-template-columns: 1fr; }

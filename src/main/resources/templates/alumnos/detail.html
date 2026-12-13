@@ -19,52 +19,79 @@
         <p th:if="${mensajeExito}" class="mensaje exito" th:text="${mensajeExito}"></p>
         <p th:if="${mensajeError}" class="mensaje error" th:text="${mensajeError}"></p>
 
-        <div class="acciones" sec:authorize="hasRole('ADMIN')">
-            <a class="btn" th:href="@{/alumnos/{id}/editar(id=${alumno.idAlumno})}">Editar alumno</a>
-            <form method="post" th:action="@{/alumnos/{id}/eliminar(id=${alumno.idAlumno})}"
-                  onsubmit="return confirm('¿Seguro que querés eliminar este alumno?');">
-                <button class="btn btn-peligro" type="submit">Eliminar alumno</button>
-            </form>
-        </div>
-        <h1 th:text="${alumno.apellido + ', ' + alumno.nombre}">Apellido, Nombre</h1>
-        <p class="subtitulo" th:text="${alumno.curso.anio + '° ' + alumno.curso.division + ' - Ciclo lectivo ' + alumno.curso.cicloLectivo}">4° A</p>
+        <!-- Dos columnas: los datos del alumno a la izquierda y sus notas a la derecha
+             (en pantallas chicas, los datos quedan arriba y las notas abajo) -->
+        <div class="ficha-layout">
 
-        <section class="ficha">
-            <div><strong>DNI</strong><span th:text="${alumno.dni}">00000000</span></div>
-            <div><strong>Fecha de nacimiento</strong><span th:text="${#temporals.format(alumno.fechaNacimiento, 'dd/MM/yyyy')}">01/01/2010</span></div>
-            <div><strong>Fecha de inscripción</strong><span th:text="${#temporals.format(alumno.fechaInscripcion, 'dd/MM/yyyy')}">01/03/2026</span></div>
-            <div><strong>Domicilio</strong><span th:text="${alumno.domicilio.calle + ' ' + alumno.domicilio.altura + ', ' + alumno.domicilio.ciudad}">Calle 123, Ciudad</span></div>
-            <div><strong>Email</strong><span th:text="${alumno.usuario.email}">alumno@mail.com</span></div>
-        </section>
+            <aside class="ficha-lateral">
+                <div class="avatar avatar-grande"
+                     th:text="${#strings.substring(alumno.nombre, 0, 1) + #strings.substring(alumno.apellido, 0, 1)}">AB</div>
+                <h1 class="ficha-nombre" th:text="${alumno.apellido + ', ' + alumno.nombre}">Apellido, Nombre</h1>
 
-        <h2>Materias y notas</h2>
-        <!-- Las materias salen del plan del curso: aparecen aunque todavía no tengan notas -->
-        <p th:if="${#lists.isEmpty(materias)}" class="vacio">El curso del alumno todavía no tiene materias asignadas.</p>
+                <h2 class="ficha-seccion">Trayectoria</h2>
+                <dl class="ficha-datos">
+                    <div><dt>Curso</dt><dd th:text="${alumno.curso.anio + '° ' + alumno.curso.division}">4° A</dd></div>
+                    <div><dt>Ciclo lectivo</dt><dd th:text="${alumno.curso.cicloLectivo}">2026</dd></div>
+                    <div><dt>Fecha de inscripción</dt><dd th:text="${#temporals.format(alumno.fechaInscripcion, 'dd/MM/yyyy')}">01/03/2026</dd></div>
+                </dl>
 
-        <div class="tabla-wrapper" th:if="${!#lists.isEmpty(materias)}">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Materia</th><th>1° nota</th><th>2° nota</th><th>Nota final</th>
-                        <th sec:authorize="hasRole('ADMIN')"></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <!-- "?." (navegación segura): si la materia no tiene notas, da null en vez de fallar, y "?:" muestra "-" -->
-                    <tr th:each="fila : ${materias}">
-                        <td th:text="${fila.materia.nombre}">Matemática</td>
-                        <td th:text="${fila.notas?.primerNota} ?: '-'">-</td>
-                        <td th:text="${fila.notas?.segundaNota} ?: '-'">-</td>
-                        <td th:text="${fila.notas?.notaFinal} ?: '-'">-</td>
-                        <!-- Cargar notas es solo del administrador: el alumno solo las consulta -->
-                        <td sec:authorize="hasRole('ADMIN')">
-                            <a class="btn"
-                               th:href="@{/alumnos/{idA}/notas/{idM}(idA=${alumno.idAlumno}, idM=${fila.materia.idMateria})}"
-                               th:text="${fila.notas != null} ? 'Editar notas' : 'Cargar notas'">Cargar notas</a>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+                <h2 class="ficha-seccion">Datos personales</h2>
+                <dl class="ficha-datos">
+                    <div><dt>DNI</dt><dd th:text="${alumno.dni}">00000000</dd></div>
+                    <div><dt>Fecha de nacimiento</dt><dd th:text="${#temporals.format(alumno.fechaNacimiento, 'dd/MM/yyyy')}">01/01/2010</dd></div>
+                    <div><dt>Domicilio</dt><dd th:text="${alumno.domicilio.calle + ' ' + alumno.domicilio.altura + ', ' + alumno.domicilio.ciudad}">Calle 123, Ciudad</dd></div>
+                    <div><dt>Email</dt><dd th:text="${alumno.usuario.email}">alumno@mail.com</dd></div>
+                </dl>
+
+                <div class="acciones" sec:authorize="hasRole('ADMIN')">
+                    <a class="btn" th:href="@{/alumnos/{id}/editar(id=${alumno.idAlumno})}">Editar alumno</a>
+                    <form method="post" th:action="@{/alumnos/{id}/eliminar(id=${alumno.idAlumno})}"
+                          onsubmit="return confirm('¿Seguro que querés eliminar este alumno?');">
+                        <button class="btn btn-peligro" type="submit">Eliminar alumno</button>
+                    </form>
+                </div>
+            </aside>
+
+            <section class="ficha-notas">
+                <h2 class="ficha-notas-titulo">Notas</h2>
+
+                <!-- Las materias salen del plan del curso: aparecen aunque todavía no tengan notas -->
+                <p th:if="${#lists.isEmpty(materias)}" class="vacio">El curso del alumno todavía no tiene materias asignadas.</p>
+
+                <div class="tabla-wrapper" th:if="${!#lists.isEmpty(materias)}">
+                    <table class="tabla-notas">
+                        <thead>
+                            <!-- Encabezado de dos niveles: "Espacio curricular" ocupa las dos filas y "Calificaciones" agrupa las tres notas -->
+                            <tr>
+                                <th rowspan="2" class="col-materia">Espacio curricular</th>
+                                <th colspan="3" class="grupo">Calificaciones</th>
+                                <th rowspan="2" sec:authorize="hasRole('ADMIN')"></th>
+                            </tr>
+                            <tr>
+                                <th class="col-nota">1° nota</th>
+                                <th class="col-nota">2° nota</th>
+                                <th class="col-nota">Nota final</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- "?." (navegación segura): si la materia no tiene notas, da null en vez de fallar.
+                                 formatDecimal con null devuelve null, y "?:" muestra "-". Las notas se ven con coma: 8,50 -->
+                            <tr th:each="fila : ${materias}">
+                                <td class="col-materia" th:text="${fila.materia.nombre}">Matemática</td>
+                                <td class="col-nota" th:text="${#numbers.formatDecimal(fila.notas?.primerNota, 1, 2, 'COMMA')} ?: '-'">-</td>
+                                <td class="col-nota" th:text="${#numbers.formatDecimal(fila.notas?.segundaNota, 1, 2, 'COMMA')} ?: '-'">-</td>
+                                <td class="col-nota nota-final" th:text="${#numbers.formatDecimal(fila.notas?.notaFinal, 1, 2, 'COMMA')} ?: '-'">-</td>
+                                <!-- Cargar notas es solo del administrador: el alumno solo las consulta -->
+                                <td sec:authorize="hasRole('ADMIN')">
+                                    <a class="btn btn-chico"
+                                       th:href="@{/alumnos/{idA}/notas/{idM}(idA=${alumno.idAlumno}, idM=${fila.materia.idMateria})}"
+                                       th:text="${fila.notas != null} ? 'Editar notas' : 'Cargar notas'">Cargar notas</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
         </div>
     </main>
 
